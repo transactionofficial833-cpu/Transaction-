@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Transaction</title>
 
 <style>
@@ -12,55 +13,76 @@
     box-sizing:border-box;
     font-family:Arial,sans-serif;
 }
+
 body{
-    background:#f2f2f2;
+    min-height:100vh;
+    background:linear-gradient(135deg,#0a8f08,#b8f5b8);
+    display:flex;
+    justify-content:center;
+    align-items:center;
 }
+
 .container{
     width:90%;
     max-width:420px;
-    margin:40px auto;
-    background:#fff;
-    padding:20px;
-    border-radius:10px;
-    box-shadow:0 0 10px rgba(0,0,0,.2);
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.2);
 }
+
 h2{
     text-align:center;
     color:#0a8f08;
-    margin-bottom:20px;
+    margin-bottom:25px;
+    font-size:28px;
 }
+
 label{
     font-weight:bold;
     display:block;
-    margin-top:12px;
+    margin-top:15px;
+    color:#333;
 }
-input,textarea{
-    width:100%;
-    padding:12px;
-    margin-top:6px;
-    border:1px solid #ccc;
-    border-radius:6px;
-    font-size:15px;
-}
-textarea{
-    resize:none;
-    height:120px;
-}
-button{
+
+input, textarea{
     width:100%;
     padding:14px;
-    margin-top:20px;
+    margin-top:7px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    font-size:15px;
+    outline:none;
+}
+
+input:focus, textarea:focus{
+    border-color:#0a8f08;
+    box-shadow:0 0 5px rgba(10,143,8,.3);
+}
+
+textarea{
+    height:120px;
+    resize:none;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    margin-top:25px;
     background:#0a8f08;
-    color:#fff;
+    color:white;
     border:none;
-    border-radius:6px;
-    font-size:16px;
+    border-radius:12px;
+    font-size:17px;
+    font-weight:bold;
     cursor:pointer;
 }
+
 button:hover{
     background:#087208;
 }
 </style>
+
 </head>
 
 <body>
@@ -69,7 +91,7 @@ button:hover{
 
 <h2>Transaction</h2>
 
-<form>
+<form id="transactionForm">
 
 <label>Amazina</label>
 <input type="text" placeholder="Andika amazina yawe" required>
@@ -86,28 +108,39 @@ button:hover{
 <label>Paste Message</label>
 <textarea placeholder="Paste message hano..." required></textarea>
 
-<button type="button" onclick="approved()">
-    Submit
+<button type="submit">
+Submit
 </button>
-
-<script>
-function approved(){
-    document.body.innerHTML = `
-    <div style="display:flex;justify-content:center;align-items:center;height:100vh;background:#f2f2f2;font-family:Arial;">
-        <div style="background:#fff;padding:30px;border-radius:12px;max-width:380px;width:90%;text-align:center;box-shadow:0 0 10px rgba(0,0,0,.2);">
-            <h2 style="color:green;">✔ Withdrawal Approved</h2>
-            <p>Your withdrawal request has been approved successfully.</p>
-            <button onclick="location.reload()" style="padding:12px 20px;background:green;color:white;border:none;border-radius:6px;">
-                Back
-            </button>
-        </div>
-    </div>`;
-}
-</script>
 
 </form>
 
 </div>
+
+
+<script>
+document.getElementById("transactionForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    if (!this.checkValidity()) {
+        this.reportValidity();
+        return;
+    }
+
+    document.body.innerHTML = `
+    <div style="display:flex;justify-content:center;align-items:center;height:100vh;background:#f2f2f2;font-family:Arial;">
+        <div style="background:white;padding:35px;border-radius:20px;max-width:380px;width:90%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.2);">
+            <div style="font-size:55px;color:green;">✔</div>
+            <h2 style="color:#0a8f08;">Withdrawal Approved</h2>
+            <p>Your withdrawal request has been approved successfully.</p>
+
+            <button onclick="location.reload()" 
+            style="margin-top:20px;padding:12px 25px;background:#0a8f08;color:white;border:none;border-radius:10px;">
+                Back
+            </button>
+        </div>
+    </div>`;
+});
+</script>
 
 </body>
 </html>
