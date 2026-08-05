@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transaction</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+body{
+    background:#f2f2f2;
+}
+.container{
+    width:90%;
+    max-width:420px;
+    margin:40px auto;
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+h2{
+    text-align:center;
+    color:#0a8f08;
+    margin-bottom:20px;
+}
+label{
+    font-weight:bold;
+    display:block;
+    margin-top:12px;
+}
+input,textarea{
+    width:100%;
+    padding:12px;
+    margin-top:6px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:15px;
+}
+textarea{
+    resize:none;
+    height:120px;
+}
+button{
+    width:100%;
+    padding:14px;
+    margin-top:20px;
+    background:#0a8f08;
+    color:#fff;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+}
+button:hover{
+    background:#087208;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Transaction</h2>
+
+<form>
+
+<label>Amazina</label>
+<input type="text" placeholder="Andika amazina yawe" required>
+
+<label>Telephone Number</label>
+<input type="tel" placeholder="07XXXXXXXX" required>
+
+<label>Email</label>
+<input type="email" placeholder="example@gmail.com" required>
+
+<label>Amafaranga Agiye Kubikuza (RWF)</label>
+<input type="number" placeholder="Andika amafaranga" required>
+
+<label>Paste Message</label>
+<textarea placeholder="Paste message hano..." required></textarea>
+
+<button type="button" onclick="approved()">
+    Submit
+</button>
+
+<script>
+function approved(){
+    document.body.innerHTML = `
+    <div style="display:flex;justify-content:center;align-items:center;height:100vh;background:#f2f2f2;font-family:Arial;">
+        <div style="background:#fff;padding:30px;border-radius:12px;max-width:380px;width:90%;text-align:center;box-shadow:0 0 10px rgba(0,0,0,.2);">
+            <h2 style="color:green;">✔ Withdrawal Approved</h2>
+            <p>Your withdrawal request has been approved successfully.</p>
+            <button onclick="location.reload()" style="padding:12px 20px;background:green;color:white;border:none;border-radius:6px;">
+                Back
+            </button>
+        </div>
+    </div>`;
+}
+</script>
+
+</form>
+
+</div>
+
+</body>
+</html>
